@@ -13,7 +13,6 @@ import net.minecraft.world.World;
 import com.enderio.core.common.util.BlockCoord;
 
 import WayofTime.alchemicalWizardry.ModItems;
-import WayofTime.alchemicalWizardry.api.rituals.Rituals;
 import WayofTime.alchemicalWizardry.common.items.armour.BoundArmour;
 import WayofTime.alchemicalWizardry.common.tileEntity.TEAltar;
 import WayofTime.alchemicalWizardry.common.tileEntity.TEMasterStone;
@@ -39,7 +38,6 @@ public class PluginBloodMagic extends PluginBase {
     private static final String KEY_PROGRESS = "prog";
     private static final String KEY_RESULT_STACK = "resStack";
     private static final String KEY_OWNER = "owner";
-    private static final String KEY_RITUAL_NAME = "ritName";
     private static final String KEY_STACK_NAME = "stackName";
 
     @Override
@@ -111,11 +109,6 @@ public class PluginBloodMagic extends PluginBase {
             if (!owner.isEmpty()) {
                 currenttip.add(lang.localize("owner") + tag.getString("owner"));
             }
-
-            String ritualName = tag.getString(KEY_RITUAL_NAME);
-            if (!ritualName.isEmpty()) {
-                currenttip.add(Rituals.getNameOfRitual((ritualName)));
-            }
         }
 
         if (te instanceof TETeleposer && getConfig("teleposer")) {
@@ -179,7 +172,6 @@ public class PluginBloodMagic extends PluginBase {
         }
         if (te instanceof TEMasterStone) {
             tag.setString(KEY_OWNER, ((TEMasterStone) te).getOwner());
-            tag.setString(KEY_RITUAL_NAME, ((TEMasterStone) te).getCurrentRitual());
         }
         if (te instanceof TETeleposer) {
             if (((TETeleposer) te).getStackInSlot(0) != null) {
