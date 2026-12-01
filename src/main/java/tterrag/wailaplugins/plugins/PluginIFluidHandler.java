@@ -18,10 +18,14 @@ import com.enderio.core.common.util.BlockCoord;
 import mcp.mobius.waila.api.IWailaDataAccessor;
 import mcp.mobius.waila.api.IWailaRegistrar;
 import mcp.mobius.waila.api.SpecialChars;
+import mcp.mobius.waila.api.impl.ConfigHandler;
 import tterrag.wailaplugins.api.Plugin;
 
 @Plugin(name = "IFluidHandler")
 public class PluginIFluidHandler extends PluginBase {
+
+    private static final String BLOOD_ALTAR_CLASS = "WayofTime.alchemicalWizardry.common.tileEntity.TEAltar";
+    private static final String BLOOD_ALTAR_CONFIG = "bm.bloodAltar";
 
     @Override
     public void load(IWailaRegistrar registrar) {
@@ -33,8 +37,15 @@ public class PluginIFluidHandler extends PluginBase {
 
     @Override
     protected void getBody(ItemStack stack, List<String> currenttip, IWailaDataAccessor accessor) {
-        FluidTankInfo[] infos = readFluidInfosFromNBT(accessor.getNBTData());
-        addTankTooltip(currenttip, infos);
+        NBTTagCompound tag = accessor.getNBTData();
+        TileEntity tile = accessor.getTileEntity();
+        if (tile != null && BLOOD_ALTAR_CLASS.equals(tile.getClass().getName())
+                && tag.hasKey("altar", NBT.TAG_COMPOUND)
+                && ConfigHandler.instance().getConfig(BLOOD_ALTAR_CONFIG)) {
+            return;
+        }
+
+        addTankTooltip(currenttip, readFluidInfosFromNBT(tag));
     }
 
     public static void addTankTooltip(List<String> currenttip, FluidTankInfo... tanks) {
