@@ -15,15 +15,6 @@ Miscellaneous WAILA plugins for various mods. Requires [EnderCore](http://ci.tte
    - Current side: input/output & EU
    - Multiblock info
 
-- Blood Magic (Ported from ImLookingAtBlood, by Pokefenn)
-  - Capacity, LP, and tier of altars
-  - Progress of the altar's current craft
-  - Current recipe result of Chemistry set
-  - Progress of chemistry set
-  - Owner of master ritual stone
-  - Current ritual of master ritual stone
-  - Current block/item in teleposer
-
 - Forestry
   - Sapling genomes
   - Pollinated leaves info
