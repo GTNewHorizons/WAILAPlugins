@@ -2,7 +2,7 @@
 {
   "modid": "${modId}",
   "name": "${modName}",
-  "description": "WAILA plugins for various mods, such as Blood Magic, Magical Crops, and Forestry!",
+  "description": "WAILA plugins for various mods, such as Magical Crops and Forestry!",
   "version": "${modVersion}",
   "mcversion": "${minecraftVersion}",
   "url": "https://github.com/GTNewHorizons/wailaplugins",

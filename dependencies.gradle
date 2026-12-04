@@ -21,9 +21,6 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:Railcraft:9.17.0:dev") {
         transitive = false
     }
-    compileOnly("com.github.GTNewHorizons:BloodMagic:1.8.5:dev") {
-        transitive = false
-    }
     compileOnly("com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:rv3-beta-718-GTNH:dev") {
         transitive = false
     }
