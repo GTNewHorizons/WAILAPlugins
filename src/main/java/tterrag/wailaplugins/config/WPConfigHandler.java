@@ -6,7 +6,6 @@ import com.enderio.core.common.config.AbstractConfigHandler;
 import com.enderio.core.common.config.ConfigProcessor;
 import com.enderio.core.common.config.annot.Comment;
 import com.enderio.core.common.config.annot.Config;
-import com.enderio.core.common.config.annot.Range;
 
 import tterrag.wailaplugins.WailaPlugins;
 
@@ -18,24 +17,11 @@ public class WPConfigHandler extends AbstractConfigHandler {
         super(WailaPlugins.MODID);
     }
 
-    public static final String SECTION_BM = "blood_magic";
     public static final String SECTION_RC = "railcraft";
 
     public static final String SECTION_PLUGINS = "plugins";
 
     // config keys
-
-    // blood magic
-    @Config(SECTION_BM)
-    @Range(min = 0, max = 2)
-    @Comment({ "Determines the behavior of the shown info.\n", "0 - No sigil needed at all.",
-            "1 - Need sigil in your inventory", "2 - Need sigil in your hand." })
-    public static int sigilRequirement = 1;
-    @Config(SECTION_BM)
-    @Comment({ "Determines how the Sigil of Sight affects the altar info.\n",
-            "true - Sigil of Sight shows altar progress while Divination Sigil will not.",
-            "false - Sigil of Sight provides no extra info and Divination sigil shows all information." })
-    public static boolean seerBenefit = true;
 
     // railcraft
     @Config(SECTION_RC)
@@ -44,7 +30,6 @@ public class WPConfigHandler extends AbstractConfigHandler {
 
     @Override
     protected void init() {
-        addSection(SECTION_BM);
         addSection(SECTION_RC);
         addSection(SECTION_PLUGINS);
 
